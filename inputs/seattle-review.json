@@ -1,0 +1,6 @@
+{
+  "mode": "all",
+  "minPlanReviewDays": 180,
+  "permitClass": "Residential",
+  "maxItems": 20
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://odii1485.github.io/city-data-workflows/sitemap.xml
