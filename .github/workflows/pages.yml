@@ -1,0 +1,89 @@
+name: Publish city data examples
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      index:
+        description: Notify IndexNow of updates to the five example pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: city-data-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'odii1485/city-data-workflows' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble the static site and validate examples
+        run: |
+          mkdir dist
+          cp -r .nojekyll *.html style.css explore.js robots.txt sitemap.xml samples previews inputs sheets workflows dist/
+          python3 - <<'PY'
+          import csv, json, pathlib
+          from xml.etree import ElementTree
+          directory = pathlib.Path('dist')
+          assert len(list(directory.glob('*.html'))) == 5
+          assert len(ElementTree.parse(directory/'sitemap.xml').getroot()) == 5
+          for name in ['austin', 'seattle-housing', 'chicago', 'seattle-review', 'sf-311']:
+              assert len(list(csv.DictReader((directory/'samples'/f'{name}.csv').open()))) == 20
+              flow = json.loads((directory/'workflows'/f'{name}.json').read_text())
+              assert not flow['active'] and len(flow['nodes']) == 2
+              assert json.loads(flow['nodes'][1]['parameters']['jsonBody']) == json.loads((directory/'inputs'/f'{name}.json').read_text())
+              assert (directory/'sheets'/f'{name}.gs').exists() and (directory/'previews'/f'{name}.png').exists()
+          PY
+      - name: Include a verification file scoped to this project
+        if: github.event_name == 'workflow_dispatch' && inputs.index
+        run: |
+          key=$(openssl rand -hex 24)
+          echo "::add-mask::$key"
+          printf '%s' "$key" > "dist/$key.txt"
+          printf '%s' "$key" > "$RUNNER_TEMP/verification"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          retention-days: 1
+      - id: publish
+        uses: actions/deploy-pages@v4
+      - name: Submit just the published example URLs to IndexNow
+        if: github.event_name == 'workflow_dispatch' && inputs.index
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, time, urllib.request as net, urllib.error as errors
+          from xml.etree import ElementTree
+          key=(pathlib.Path(os.environ['RUNNER_TEMP'])/'verification').read_text()
+          host='odii1485.github.io'
+          base='https://'+host+'/city-data-workflows/'
+          proof=base+key+'.txt'
+          for attempt in range(10):
+              try:
+                  if net.urlopen(proof,timeout=10).read().decode().strip()==key:
+                      break
+              except OSError:
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit('Verification file is not available yet')
+          pages=[v.text for v in ElementTree.parse('dist/sitemap.xml').findall('.//{*}loc')]
+          assert set(pages)=={base+s+'.html' for s in ('index','chicago','seattle-review','sf-311','seattle-housing')}
+          data=json.dumps(dict(host=host,key=key,keyLocation=proof,urlList=pages)).encode()
+          req=net.Request('https://api.indexnow.org/indexnow',data=data,headers={'Content-Type':'application/json; charset=utf-8'})
+          try:
+              with net.urlopen(req,timeout=25) as r:
+                  print('IndexNow HTTP',r.status,'for',len(pages),'pages')
+                  assert r.status in (200,202)
+          except errors.HTTPError as err:
+              raise SystemExit('IndexNow status '+str(err.code))
+          PY

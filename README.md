@@ -2,6 +2,8 @@
 
 [Explore the samples](https://odii1485.github.io/city-data-workflows/) · [Workflow instructions](#use-current-data)
 
+[![Preview of the Austin construction example](previews/austin.png)](https://odii1485.github.io/city-data-workflows/)
+
 Five worked examples for municipal data. Sort, search and export the sample records in your browser without an API key or a live run. The kit includes 100 sample rows, five n8n templates and five Google Sheets importers.
 
 | Question | Sample CSV | City source |
