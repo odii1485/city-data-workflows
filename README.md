@@ -1,5 +1,7 @@
 # City data workflows
 
+[Watch the 44-second demo](https://odii1485.github.io/city-data-workflows/city-data-tour.mp4) · Silent with on-screen instructions.
+
 [Explore the samples](https://odii1485.github.io/city-data-workflows/) · [Compare exports](https://odii1485.github.io/city-data-workflows/#compare) · [Download the kit](https://github.com/odii1485/city-data-workflows/releases/latest) · [Workflow instructions](#use-current-data)
 
 [Open the notebook in Google Colab](https://colab.research.google.com/github/odii1485/city-data-workflows/blob/main/city-records.ipynb) · [Query SQLite in Datasette Lite](https://lite.datasette.io/?url=https://odii1485.github.io/city-data-workflows/cities.db)

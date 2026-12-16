@@ -30,7 +30,7 @@ jobs:
       - name: Assemble the static site and validate examples
         run: |
           mkdir dist
-          cp -r .nojekyll *.html style.css explore.js compare.js cities.db city-records.ipynb robots.txt sitemap.xml samples previews inputs sheets workflows dist/
+          cp -r .nojekyll *.html style.css explore.js compare.js cities.db city-records.ipynb city-data-tour.mp4 robots.txt sitemap.xml samples previews inputs sheets workflows dist/
           python3 - <<'PY'
           import csv, json, pathlib, sqlite3
           from xml.etree import ElementTree

@@ -6,6 +6,8 @@ nav{margin:24px 0 14px;gap:8px;flex-wrap:wrap}nav a{justify-content:center;gap:8
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}.brand{font-size:17px;gap:8px}.mark{width:29px;height:29px}.shortcuts{font-size:13px;gap:12px}.shortcuts a:first-child{display:none}nav{margin:14px 0 10px;gap:6px}nav a{flex:1 1 42%;font-size:13px;gap:6px}nav a:last-child{flex-basis:100%}nav svg{height:17px;width:17px}.cover{padding:24px 20px 0}.cover>div{width:100%}.sky{position:relative;display:block;width:60%;margin:5px 0 0 auto}.cover p:last-child{font-size:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;padding:13px}.stats b{font-size:21px}.stats span,.stats aside{font-size:12px}.stats aside{width:100%;text-align:left;grid-column:1/-1;border-top:1px solid #e1e9e4;padding-top:10px}.stats aside a{display:inline;margin-left:6px}.tools{gap:8px;margin-top:24px}.tools p{display:inline}input,.btn{padding:10px;font-size:14px}.tools label{min-width:120px}th,td,th button{padding:10px 12px}th{padding:0}.code{flex-direction:column}.tag{font-size:11px}.guides article{padding:18px}.method,#workflows,.more{margin-top:26px;padding-top:26px}}
 
 [hidden]{display:none!important}
+@media(max-width:620px){.repo-link{display:none}.shortcuts a{white-space:nowrap}}
+@media(max-width:355px){.brand{font-size:15px}.shortcuts{font-size:12px}}
 .pair,.change-head,.change-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
 .change-head{justify-content:space-between}.pair{margin:17px 0;align-items:stretch}
 .pair label{display:grid;flex:1 1 300px;min-width:0;gap:9px;color:#104754;font-weight:650;background:#fff;padding:16px 20px;border-radius:12px;border:1px solid #ced7d2}
