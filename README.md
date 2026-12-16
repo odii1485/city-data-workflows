@@ -1,6 +1,8 @@
 # City data workflows
 
-[Explore the samples](https://odii1485.github.io/city-data-workflows/) · [Workflow instructions](#use-current-data)
+[Explore the samples](https://odii1485.github.io/city-data-workflows/) · [Compare exports](https://odii1485.github.io/city-data-workflows/#compare) · [Download the kit](https://github.com/odii1485/city-data-workflows/releases/latest) · [Workflow instructions](#use-current-data)
+
+[Open the notebook in Google Colab](https://colab.research.google.com/github/odii1485/city-data-workflows/blob/main/city-records.ipynb) · [Query SQLite in Datasette Lite](https://lite.datasette.io/?url=https://odii1485.github.io/city-data-workflows/cities.db)
 
 [![Preview of the Austin construction example](previews/austin.png)](https://odii1485.github.io/city-data-workflows/)
 
@@ -15,6 +17,23 @@ Five worked examples for municipal data. Sort, search and export the sample reco
 | [Which agencies handle older 311 requests in the Mission?](https://odii1485.github.io/city-data-workflows/sf-311.html) | [sf-311](samples/sf-311.csv) | [DataSF](https://data.sf.gov/d/vw6y-z8j6) |
 
 Samples were taken December 15, 2026. Each shows up to 20 recent results for a specific filter. These are selected city records, not complete market statistics. Each city controls its data, update schedule and usage terms. This independent project has no municipal affiliation.
+
+## Compare two exports
+
+Choose the matching example above and select **Compare two exports**. Try a simulation first. With your own files, select two nonempty full Actor exports (CSV or JSON, up to 5 MB each). Keep the search filters, sort order and field selection consistent. Your files are read locally in the browser. Download a JSON report of differences or clear the files. For offline use, unzip the kit and open `index.html`.
+
+The tool matches permit numbers, Chicago revision keys or 311 case numbers. It checks only the fields in the sample and ignores 311 age, age band and snapshot date. Duplicate or missing IDs stop the comparison. A change in which rows appear can reflect a record limit, a different time range or a source correction. Check the city record before concluding that a case closed.
+
+## Reproduce the analysis
+
+Read [five worked SQL examples](city-records.ipynb) or open [cities.db](cities.db) in SQLite. The notebook embeds the same 100 public records, uses only the Python standard library and works offline. In the database, `question_1` through `question_5` follow the order in the table above. The `sources` table links each sample back to its source and optional live search.
+
+```sql
+SELECT * FROM question_1;
+SELECT * FROM sources;
+```
+
+[Suggest a missing filter or workflow](https://github.com/odii1485/city-data-workflows/issues/new?template=workflow.yml). Issues are public. Please omit credentials, personal information and private files.
 
 ## Use current data
 

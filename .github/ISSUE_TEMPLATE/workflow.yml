@@ -1,0 +1,32 @@
+name: Suggest a workflow improvement
+description: Describe a recurring decision, missing filter or export requirement.
+title: "Workflow request – "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Never post credentials, personal information, customer data, or private exports.
+  - type: dropdown
+    id: example
+    attributes:
+      label: Which example?
+      options:
+        - Austin building permits
+        - Seattle land use decisions
+        - Chicago contract revisions
+        - Seattle review cycles
+        - San Francisco 311
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to check or automate?
+      placeholder: Each Friday I compare two permit exports and need the changes grouped by project ID.
+    validations:
+      required: true
+  - type: input
+    id: destination
+    attributes:
+      label: Where would you use the result?
+      placeholder: CSV, SQL, Google Sheets, n8n or another tool

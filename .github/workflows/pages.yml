@@ -30,14 +30,19 @@ jobs:
       - name: Assemble the static site and validate examples
         run: |
           mkdir dist
-          cp -r .nojekyll *.html style.css explore.js robots.txt sitemap.xml samples previews inputs sheets workflows dist/
+          cp -r .nojekyll *.html style.css explore.js compare.js cities.db city-records.ipynb robots.txt sitemap.xml samples previews inputs sheets workflows dist/
           python3 - <<'PY'
-          import csv, json, pathlib
+          import csv, json, pathlib, sqlite3
           from xml.etree import ElementTree
           directory = pathlib.Path('dist')
           assert len(list(directory.glob('*.html'))) == 5
           assert len(ElementTree.parse(directory/'sitemap.xml').getroot()) == 5
-          for name in ['austin', 'seattle-housing', 'chicago', 'seattle-review', 'sf-311']:
+          assert json.loads((directory/'city-records.ipynb').read_text())['nbformat'] == 4
+          db = sqlite3.connect('file:dist/cities.db?mode=ro', uri=True)
+          assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+          for i,name in enumerate(['austin', 'seattle-housing', 'chicago', 'seattle-review', 'sf-311'],1):
+              assert db.execute('SELECT count(*) FROM '+name.replace('-','_')).fetchone()[0] == 20
+              assert db.execute(f'SELECT * FROM question_{i}').fetchall()
               assert len(list(csv.DictReader((directory/'samples'/f'{name}.csv').open()))) == 20
               flow = json.loads((directory/'workflows'/f'{name}.json').read_text())
               assert not flow['active'] and len(flow['nodes']) == 2
